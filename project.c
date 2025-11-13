@@ -362,23 +362,11 @@ matrix* multiplication(matrix* a, matrix* b){
         for(int col = 0; col < result->columns; col++){
             // use dot product to calculate indivicual entries
             //initialise vectors for dot product computation
-            matrix* vectorA = make_matrix(a->columns, 1);
-            for (int i = 0; i < a->columns; i++){
-                vectorA->entries[i] = a->entries[(row * a->columns) + i];
+            for(int p = 0; p < a->columns; p++){
+                result->entries[(row * result->columns) + col] += a->entries[(row * a->columns) + p] * b->entries[(p * b->columns) + col]; 
             }
-            render_matrix(vectorA);
-            printf("\n");
 
-            matrix* vectorB = make_matrix(b->rows, 1);
-            for (int j = 0; j < b->rows; j++){
-                vectorB->entries[j] = b->entries[(j * b->columns) + col];
-            }
-            render_matrix(vectorB);
-            printf("\n");
-            // i know i requied above that a->columns be equal to b->rows, i just defined it that way for clarity to the eye.
-            result->entries[(row * result->columns) + col] = dot_product(vectorA, vectorB);
-            release_matrix(vectorA);
-            release_matrix(vectorB);
+            
         }
     }
 
